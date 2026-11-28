@@ -2,26 +2,32 @@
    Modern portfolio theme — Yogeswara Rao Sakalabhaktula
    ========================================================== */
 :root {
-  --bg: #0b0d12;
-  --bg-elev: #12151c;
-  --card: #151922;
-  --border: #232836;
-  --text: #e8eaf0;
-  --muted: #9aa3b5;
-  --accent: #7c5cff;
-  --accent-2: #22d3ee;
+  --bg: #0b1220;
+  --bg-elev: #111a2e;
+  --card: #131d33;
+  --border: #22304a;
+  --text: #e6edf7;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-2: #60a5fa;
+  --glow-a: 217;
+  --glow-b: 200;
+  --glow-alpha: 0.22;
   --grad: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   --radius: 18px;
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
   --max: 1160px;
 }
 :root[data-theme="light"] {
-  --bg: #f7f8fb;
+  --bg: #f8fafc;
   --bg-elev: #ffffff;
   --card: #ffffff;
-  --border: #e3e6ee;
-  --text: #121521;
-  --muted: #5b6475;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-2: #2563eb;
+  --glow-alpha: 0.12;
   --shadow: 0 10px 30px rgba(20, 24, 40, 0.08);
 }
 
@@ -40,14 +46,29 @@ img { max-width: 100%; display: block; }
 .container { width: min(var(--max), 100% - 40px); margin-inline: auto; }
 .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* background glow */
-.bg-glow { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-.bg-glow::before, .bg-glow::after {
-  content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
-  filter: blur(120px); opacity: 0.22;
+/* background glow — colors and positions shift with scroll (--scroll: 0 → 1, set in JS) */
+:root { --scroll: 0; }
+.bg-glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
+  background: radial-gradient(
+    ellipse 80% 60% at calc(20% + var(--scroll) * 60%) calc(30% + var(--scroll) * 40%),
+    hsl(calc(var(--glow-a) - var(--scroll) * 12) 80% 55% / 0.08), transparent 70%
+  );
 }
-.bg-glow::before { background: var(--accent); top: -160px; left: -120px; }
-.bg-glow::after { background: var(--accent-2); bottom: -200px; right: -140px; }
+.bg-glow::before, .bg-glow::after {
+  content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+  filter: blur(120px); opacity: var(--glow-alpha); transition: background 0.4s linear;
+}
+.bg-glow::before {
+  background: hsl(calc(var(--glow-a) + var(--scroll) * 8) 85% 55%);
+  top: -160px; left: -120px;
+  transform: translate(calc(var(--scroll) * 45vw), calc(var(--scroll) * 55vh));
+}
+.bg-glow::after {
+  background: hsl(calc(var(--glow-b) + var(--scroll) * 15) 85% 50%);
+  bottom: -200px; right: -140px;
+  transform: translate(calc(var(--scroll) * -40vw), calc(var(--scroll) * -50vh));
+}
 
 /* ---------- Nav ---------- */
 .nav {
@@ -78,7 +99,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--grad); color: #fff; border: none; box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35); }
+.btn-primary { background: var(--grad); color: #fff; border: none; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 30%, transparent); }
 .btn-ghost { background: var(--bg-elev); color: var(--text); }
 .btn-ghost:hover { border-color: var(--accent); }
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yogeswara Rao Sakalabhaktula | Software Engineer</title>
   <meta name="description" content="Software Engineer with 4+ years of experience in Angular, React, TypeScript, JavaScript, Playwright E2E automation, and CI/CD." />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#0b1220" />
 
   <link href="assets/img/favicon-dark.png" rel="icon" />
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
@@ -32,7 +32,7 @@
   <!-- ===== Nav ===== -->
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#hero" class="logo">Yogesh<span class="grad-text">.</span></a>
+      <a href="#hero" class="logo">Yogesh</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -339,6 +339,8 @@
       var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
       function onScroll() {
         var y = window.scrollY;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        root.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
         nav.classList.toggle("scrolled", y > 10);
         toTop.classList.toggle("show", y > 500);
         var current = "";
