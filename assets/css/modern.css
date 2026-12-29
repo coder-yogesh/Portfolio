@@ -197,6 +197,7 @@ section { padding: 90px 0; }
 .tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
 .tl-item h3 { font-size: 1.2rem; }
 .tl-org { color: var(--accent-2); font-weight: 600; font-size: 0.95rem; }
+.tl-promo { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
 .tl-date { font-size: 0.85rem; color: var(--muted); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev); }
 .tl-item ul { margin-top: 14px; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
 .tl-item li::marker { color: var(--accent); }
